@@ -3,7 +3,7 @@
 
 library(tidyverse)
 
-# the CSV stores answers as text labels ("Some of the time"), so every column is read as text
+# ("Some of the time"), every column in ess11 is read as text
 ess <- read_csv("ESS11_CHData.csv", col_types = cols(.default = col_character()))
 
 
