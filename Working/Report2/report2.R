@@ -40,6 +40,7 @@ analysis <- ess %>%
   drop_na()
 
 nrow(analysis)                                                   # N of every model
+sum(!is.na(ess$lonely) & !is.na(ess$net_min))                    # N of the Report 1 t-test
 sum(!is.na(ess$lonely) & !is.na(ess$net_min)) - nrow(analysis)   # respondents lost against Report 1
 
 
@@ -57,6 +58,9 @@ t.test(lonely ~ net_min > mean(net_min, na.rm = TRUE), data = ess)
 m2 <- lm(lonely ~ net_hours + age, data = analysis)
 summary(m2)
 cor(analysis$net_hours, analysis$age)      # how strongly the two predictors are related
+# change of the internet-use slope from Model 1 to Model 2, in points and as a share of Model 1
+coef(m1)["net_hours"] - coef(m2)["net_hours"]
+(coef(m1)["net_hours"] - coef(m2)["net_hours"]) / coef(m1)["net_hours"]
 
 # 3.3 Model 3: + activity (one dummy per group except the baseline, paid work)
 m3 <- lm(lonely ~ net_hours + age + activity, data = analysis)
@@ -69,6 +73,9 @@ m4 <- lm(lonely ~ net_hours + age + activity + net_hours:age, data = analysis)
 summary(m4)
 # slope of net_hours at age 30, 47 and 65 (one SD below the mean age, the mean, one SD above)
 coef(m4)["net_hours"] + coef(m4)["net_hours:age"] * c(30, 47, 65)
+# is zero an observed value? the two main coefficients of Model 4 refer to age 0 and to 0 hours
+range(analysis$age)
+range(analysis$net_hours)
 
 
 ##### ------- 4: model comparison (Ole) ------- #####

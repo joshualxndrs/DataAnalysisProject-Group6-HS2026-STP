@@ -16,7 +16,7 @@
   item `fltlnl` on its scale from 1 to 4, and the daily internet time
   `netustm`, converted here to hours. All four models are fitted to the same
   1,204 respondents with a valid answer on every variable, six fewer than
-  the 1,210 respondents of the Report 1 t-test.
+  the 1,210 of the Report 1 t-test.
 ]
 
 // the continuous control: why, confounder or mediator, expectation, limitation
@@ -29,7 +29,7 @@
   use to loneliness. Adjustment for age was expected to change the association
   found in Report 1. The limitation of age is that it stands in for these
   circumstances only roughly, since respondents of the same age differ widely
-  in health, social networks and familiarity with technology.
+  in health and social networks.
 ]
 
 // the categorical variable: why, confounder or mediator, expectation, limitation
@@ -37,7 +37,7 @@
   Main activity in the past seven days (`mnactic`) is the categorical
   variable, entered as paid work, retirement, education and a residual group
   named Other. Activity is treated as a confounder because work, education and
-  retirement shape both the hours spent online and the opportunities for
+  retirement may shape both the hours spent online and the opportunities for
   social contact, although a survey that observes each respondent once cannot
   establish whether activity precedes internet use. Adjustment for activity
   was expected to change the internet-use slope and probably to reduce it. The
@@ -48,9 +48,10 @@
 
 // the interaction of internet use with age: the expectation stated in advance
 #let interaction = [
-  The interaction joins internet use with age. The slope of loneliness on
-  hours was expected to be more strongly positive at younger ages, where heavy
-  use might replace contact in person.
+  The interaction joins internet use with age, because an hour online
+  plausibly means something different at different stages of life. The slope
+  of loneliness on hours was expected to be more strongly positive at younger
+  ages, where heavy use might replace contact in person.
 ]
 
 // 2 MODEL 1: equation, slope, test, interval, r, r², conditional SD; comparison with Report 1
@@ -103,7 +104,7 @@
   at age zero, which lies outside the observed ages of 15 to 90 and therefore
   describes no respondent. The coefficient of age is the slope of age at zero
   hours online, a value that could occur and that no respondent in this sample
-  reports.
+  reports, so that this coefficient is an extrapolation as well.
 ]
 
 // 6 COMPARISON: the model kept, the F tests against the ranking criteria, where they disagree
