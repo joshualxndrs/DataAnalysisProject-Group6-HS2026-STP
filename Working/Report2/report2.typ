@@ -99,7 +99,12 @@
   // 1 variables
   small[1 Variables \ #tag[Sample]],
   sample,
-  note[European Social Survey Round 11 \ Switzerland, 2023 \ N #n-models respondents in every model],
+  tbl((1fr, 1fr),
+    [Variable], [Role], rule,
+    [`fltlnl`], [Dependent],
+    [`netustm`], [Independent],
+    [`agea`], [Control],
+    [`mnactic`], [Categorical], rule),
 
   tag[Control \ `agea`],
   control,
@@ -129,7 +134,7 @@
     [Conditional SD], n.m1_sd, rule),
 
   tag[Figure 1],
-  fig([Self-reported loneliness (1–4, jittered) by hours online per day, every respondent. #r[Model 1 line] with its 95% confidence band], "model1.svg", 8),
+  fig([Points show each respondent's loneliness (1–4, jittered) by hours online. #r[The line] is the Model 1 fit with its 95% confidence band.], "model1.svg", 8),
 
   small[3 Model 2 \ #tag[#sym.plus `agea`]],
   model2,
@@ -155,13 +160,13 @@
     [At age 65], n.slope_65, rule),
 
   tag[Figure 2],
-  fig([The same respondents with the Model 4 lines for paid work at #r[age 30], age 47 (dashed) and #text(fill: grey)[age 65 (dotted)]], "model4.svg", 8),
+  fig([Lines show the Model 4 fit for paid work at #r[age 30], age 47 (dashed) and #text(fill: grey)[age 65 (dotted)] over the same respondents.], "model4.svg", 8),
 
   // table 1 across the text and figure columns
   tag[Table 4],
   grid.cell(colspan: 2, {
     model-table
-    block(width: wide, note[Each F test compares a model with the one before it; Model 1 is compared with the model that has only an intercept.])
+    block(width: wide, note[Each F test compares a model with the one before it, and Model 1 is compared with the intercept-only model.])
   }),
 
   // 6 comparison

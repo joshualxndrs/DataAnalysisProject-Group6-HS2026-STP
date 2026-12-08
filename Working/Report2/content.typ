@@ -24,9 +24,9 @@
 #let control = [
   Age in years (`agea`) is the continuous control. Time online may vary with
   age through work, education and familiarity with technology, and loneliness
-  may vary with age through health and social networks. Age is a confounder
-  and cannot be a mediator, because time online cannot change a respondent's
-  age. Adjustment for age was expected to change the association found in
+  may vary with age through health and social networks. Age is a confounder,
+  because a respondent's age is fixed before any internet use and stays the
+  same at every level of use. Adjustment for age was expected to change the association found in
   Report 1. The limitation of age is that it represents these circumstances
   only roughly, since respondents of the same age differ widely in health and
   social networks.
@@ -38,12 +38,12 @@
   variable. Main activity enters the models as four groups, which are paid
   work, retired, education and Other. Work, education and retirement may shape
   both the hours online and the opportunities for social contact, so activity
-  is treated as a confounder. The survey observes each respondent once and
-  therefore cannot establish that activity precedes internet use. Adjustment
+  is treated as a confounder. The survey observes each respondent once, so
+  the order of activity and internet use remains an assumption. Adjustment
   for activity was expected to change the slope of internet use and probably
   to reduce it. The limitation of the measure is the Other group, which
   combines housework, unemployment and permanent illness or disability, so its
-  coefficient describes none of these circumstances alone.
+  coefficient is an average over these different circumstances.
 ]
 
 // the interaction of internet use with age: the expectation stated in advance
@@ -59,9 +59,9 @@
   Model 1 predicts loneliness as 1.2877 + 0.00625 × hours online per day. Each
   additional hour therefore corresponds to 0.00625 points on the scale from 1
   to 4. The slope is small against its standard error, and its 95% confidence
-  interval includes zero (Table 1). The correlation r of 0.033 and the
-  conditional standard deviation of 0.617 points show that hours online
-  explain almost none of the variation in loneliness (Figure 1). Report 1
+  interval includes zero (Table 1). The correlation r is 0.033 and the
+  conditional standard deviation is 0.617 points, so hours online explain
+  about 0.1% of the variation in loneliness (Figure 1). Report 1
   pointed the same way, since respondents above the mean of internet time
   reported 0.02 points more loneliness (t = 0.63, p = 0.527). The regression
   adds the change per hour, because it uses the hours of every respondent,
@@ -75,9 +75,10 @@
   from Model 1, about 80% of its value. Hours online and age correlate at
   −0.37 and the age coefficient is negative, so younger respondents are online
   for longer and are slightly lonelier. The fall therefore fits the pattern of
-  a spurious association produced by a confounder. Both slopes are imprecise,
-  so chance remains a possible explanation of the fall. The answer to the
-  research question moves closer to no association.
+  a spurious association produced by a confounder. Both slopes are small
+  against their standard errors, so chance remains a possible explanation of
+  the fall. The answer to the research question moves closer to a slope of
+  zero.
 ]
 
 // 4 MODEL 3: baseline and why, each dummy as a difference, what a new baseline changes
@@ -100,12 +101,14 @@
   from 0.0065 at age 30 to 0.0025 at age 47 and −0.0018 at age 65 (Table 3,
   Figure 2). Age 47 is the sample mean, and ages 30 and 65 lie about one
   standard deviation below and above it. The slopes run in the expected
-  direction, steeper at younger ages, but the interaction is too imprecise to
-  support the expectation. In Model 4 the coefficient of hours is the slope at
-  age zero. The observed ages run from 15 to 90, so this coefficient describes
-  no respondent. The coefficient of age is the slope of age at zero hours
-  online. Zero hours could occur, but the lowest answer in this sample is four
-  minutes, so this coefficient is an extrapolation as well.
+  direction, steeper at younger ages, and the interaction is small against its
+  standard error, so the support for the expectation is weak. In Model 4 the
+  coefficient of hours is the slope at age zero. The observed ages run from 15
+  to 90, so age zero lies outside the data and this coefficient is an
+  extrapolation. The coefficient of age is the slope of age at zero hours
+  online. Zero hours is a possible answer, and the lowest answer in this
+  sample is four minutes, so this coefficient is also an extrapolation, by a
+  small margin.
 ]
 
 // 6 COMPARISON: the model kept, the F tests against the ranking criteria, where they disagree
@@ -113,16 +116,16 @@
   The model kept is Model 3, because activity is the only addition that every
   statistic in Table 4 supports. The F test is the only significance test
   among these statistics. The F test shows that the activity dummies improve
-  on Model 2 (F(3, 1198) = 10.84, p < 0.001) and that the interaction adds no
-  detectable improvement to Model 3 (F(1, 1197) = 0.33, p = 0.563). AIC, BIC
+  on Model 2 (F(3, 1198) = 10.84, p < 0.001) and that the improvement from the
+  interaction stays within the range of chance (F(1, 1197) = 0.33, p = 0.563). AIC, BIC
   and adjusted R² rank the models and agree with the tests, since Model 3 has
   the lowest AIC, the lowest BIC and the highest adjusted R². R² rises
   slightly from Model 3 to Model 4, as R² does with any added term. The
   statistics disagree on age. The F test (p = 0.019) and AIC favour adding
   age, whereas BIC, which penalises each parameter more heavily, ranks Model 2
   slightly below Model 1. Age stays in the model because the F test is the
-  only test of that step. The choice of Model 3 rests on fit and parsimony and
-  gives no causal interpretation.
+  only test of that step. The choice of Model 3 rests on fit and parsimony, and
+  its coefficients remain associations.
 ]
 
 // 7 FURTHER READINGS of Model 3
@@ -142,11 +145,12 @@
 #let standardised = [
   The standardised coefficients of Model 3 are 0.0195 for hours online and
   −0.0435 for age, so age has the larger partial association. The
-  unstandardised coefficients cannot show this, because one is a change per
-  hour and the other a change per year. The dummy variables and the
-  interaction are left unstandardised, because one standard deviation of a
-  variable coded 0 or 1, or of a product of two variables, corresponds to no
-  difference between real respondents.
+  coefficients in their original units measure a change per hour and a change
+  per year, so their sizes become comparable only after standardisation. The
+  dummy variables and the interaction keep their original units, because a
+  dummy coefficient already reads as the gap between two groups, and one
+  standard deviation of a variable coded 0 or 1, or of a product of two
+  variables, lacks such a reading.
 ]
 
 // 8 INTERPRETATION: the preferred model in the units of the variables, and against Report 1
@@ -167,11 +171,11 @@
   self-reported, includes use at work and was asked only of respondents who
   are online most days or every day, so the estimates describe regular
   internet users. Six respondents of the Report 1 sample are lost to missing
-  answers on age or activity. Health and social ties are unmeasured and may be
-  related to both variables. Poor health may limit social contact and change
+  answers on age or activity. Health and social ties are absent from the models and
+  may be related to both variables. Poor health may limit social contact and change
   internet use, which would make health a confounder. Internet use may also
   change social ties, and in that case adjustment for social ties would remove
   part of the association under study. The survey observes each respondent
-  once, so the estimates establish neither the order of events nor a causal
-  effect.
+  once, so the estimates are associations at one point in time, and the order
+  of events and any causal effect remain open.
 ]
