@@ -24,9 +24,8 @@
 #let control = [
   Age in years (`agea`) is the continuous control. Time online may vary with
   age through work, education and familiarity with technology, and loneliness
-  may vary with age through health and social networks. Age is a confounder,
-  because a respondent's age is fixed before any internet use and stays the
-  same at every level of use. Adjustment for age was expected to change the association found in
+  may vary with age through health and social networks. Age is treated as a confounder, because a respondent's age stays the same at every level of internet
+  use, so age lies outside the path from internet use to loneliness. Adjustment for age was expected to change the association found in
   Report 1. The limitation of age is that it represents these circumstances
   only roughly, since respondents of the same age differ widely in health and
   social networks.
@@ -41,9 +40,7 @@
   is treated as a confounder. The survey observes each respondent once, so
   the order of activity and internet use remains an assumption. Adjustment
   for activity was expected to change the slope of internet use and probably
-  to reduce it. The limitation of the measure is the Other group, which
-  combines housework, unemployment and permanent illness or disability, so its
-  coefficient is an average over these different circumstances.
+  to reduce it. The limitation of the measure is the Other group, which combines housework, unemployment, permanent illness or disability and two smaller categories, so its coefficient is an average over these different circumstances.
 ]
 
 // the interaction of internet use with age: the expectation stated in advance
@@ -58,8 +55,7 @@
 #let model1 = [
   Model 1 predicts loneliness as 1.2877 + 0.00625 × hours online per day. Each
   additional hour therefore corresponds to 0.00625 points on the scale from 1
-  to 4. The slope is small against its standard error, and its 95% confidence
-  interval includes zero (Table 1). The correlation r is 0.033 and the
+  to 4. The slope is 1.15 times its standard error, and its 95% confidence interval includes zero (Table 1). The correlation r is 0.033 and the
   conditional standard deviation is 0.617 points, so hours online explain
   about 0.1% of the variation in loneliness (Figure 1). Report 1
   pointed the same way, since respondents above the mean of internet time
@@ -73,8 +69,7 @@
   With age held constant, the slope of internet use is 0.00122 points per hour
   (p = 0.834), and R² is 0.0057 (Table 2). The slope falls by 0.00503 points
   from Model 1, about 80% of its value. Hours online and age correlate at
-  −0.37 and the age coefficient is negative, so younger respondents are online
-  for longer and are slightly lonelier. The fall therefore fits the pattern of
+  −0.37 and the age coefficient is negative, so younger respondents are on average online for longer and slightly lonelier. The fall therefore fits the pattern of
   a spurious association produced by a confounder. Both slopes are small
   against their standard errors, so chance remains a possible explanation of
   the fall. The answer to the research question moves closer to a slope of
@@ -99,8 +94,7 @@
   The interaction between hours online and age is −0.000239 (SE 0.000413,
   t(1197) = −0.58, p = 0.563). The slope per additional hour therefore falls
   from 0.0065 at age 30 to 0.0025 at age 47 and −0.0018 at age 65 (Table 3,
-  Figure 2). Age 47 is the sample mean, and ages 30 and 65 lie about one
-  standard deviation below and above it. The slopes run in the expected
+  Figure 2). Age 47 is close to the sample mean of 47.4 years, and ages 30 and 65 lie about one standard deviation below and above it. The slopes run in the expected
   direction, steeper at younger ages, and the interaction is small against its
   standard error, so the support for the expectation is weak. In Model 4 the
   coefficient of hours is the slope at age zero. The observed ages run from 15
@@ -119,8 +113,7 @@
   on Model 2 (F(3, 1198) = 10.84, p < 0.001) and that the improvement from the
   interaction stays within the range of chance (F(1, 1197) = 0.33, p = 0.563). AIC, BIC
   and adjusted R² rank the models and agree with the tests, since Model 3 has
-  the lowest AIC, the lowest BIC and the highest adjusted R². R² rises
-  slightly from Model 3 to Model 4, as R² does with any added term. The
+  the lowest AIC, the lowest BIC and the highest adjusted R². R² also rises from Model 3 to Model 4, because R² rises or stays level with every added term. The
   statistics disagree on age. The F test (p = 0.019) and AIC favour adding
   age, whereas BIC, which penalises each parameter more heavily, ranks Model 2
   slightly below Model 1. Age stays in the model because the F test is the
@@ -144,7 +137,7 @@
 
 #let standardised = [
   The standardised coefficients of Model 3 are 0.0195 for hours online and
-  −0.0435 for age, so age has the larger partial association. The
+  −0.0435 for age, so age has the larger partial association in absolute size. The
   coefficients in their original units measure a change per hour and a change
   per year, so their sizes become comparable only after standardisation. The
   dummy variables and the interaction keep their original units, because a
@@ -159,8 +152,7 @@
   one additional hour online per day corresponds to 0.0037 points more
   loneliness on the scale from 1 to 4 (p = 0.529). Five additional hours
   correspond to less than 0.02 points. The answer is the same as in Report 1.
-  The evidence is now stronger, because the regression uses the hours in full
-  and holds age and activity constant.
+  The answer now rests on more information, because the regression uses the hours in full and holds age and activity constant.
 ]
 
 // 9 LIMITATIONS: specific to this analysis
