@@ -1,4 +1,4 @@
-// THE LAYOUT of Report 2: the grid of Report 1, with figures and tables beside the text that reads them.
+// THE LAYOUT of Report 2: the grid of Report 1; figures and the model table run across the text and figure columns.
 // The text lives in content.typ (edit that file to write); the tables and figures come from report2.R.
 //
 // Build: run report2.R from this directory first (it writes the figures and tables to figures/),
@@ -50,17 +50,16 @@
 #let small(body) = text(size: small-size, number-width: "tabular", body)
 #let note(body) = small(text(fill: grey, body))
 #let r(body) = text(fill: red, body)
-#let fig(caption, file, height) = small({                    // height in lines
-  block(width: col-c, caption)
-  block(image("figures/" + file, width: col-c, height: height * u, fit: "contain"))
-})
+#let fig(caption, file, height) = grid.cell(colspan: 2, small({   // across text and figure columns; height in lines
+  block(width: wide, caption)
+  block(image("figures/" + file, width: wide, height: height * u, fit: "contain"))
+}))
 #let rule = table.hline(stroke: 0.4pt)
 
 // the tables that report2.R writes. the CSV holds plain text; the typography is set here.
 #let minus(s) = if s.starts-with("-") { "−" + s.slice(1) } else { s }          // a real minus sign
 #let thousands(s) = if s.len() > 3 { s.slice(0, -3) + "," + s.slice(-3) } else { s }
 #let model-rows = csv("figures/model_table.csv").slice(1)
-#let group-rows = csv("figures/group_means.csv").slice(1)
 #let n-models = thousands(model-rows.at(7).at(1))
 #let term-labels = ("R2": [R²], "Adjusted R2": [Adjusted R²], "Hours x age": [Hours × age],
   "F vs previous": [F against previous (df)], "F test p": [p of that F test])
@@ -75,12 +74,6 @@
   [Coefficient (standard error)], [Model 1], [Model 2], [Model 3], [Model 4], rule,
   ..model-rows.slice(0, 7).map(model-row).flatten(), rule,
   ..model-rows.slice(7).map(model-row).flatten(), rule,
-))
-#let group-table = small(table(
-  columns: (1.5fr, 0.8fr, 1fr, 1fr), stroke: none, inset: 0pt,
-  align: (left, right, right, right),
-  [Table 2], [N], [Raw], [Adjusted], rule,
-  ..group-rows.flatten(), rule,
 ))
 
 #grid(
@@ -112,7 +105,10 @@
   // 2 to 5, the four models
   small[2 Model 1 \ #tag[`netustm`]],
   model1,
-  fig([Figure 1 Self-reported loneliness (1–4) by hours online per day, jittered. #r[Model 1 line], 95% confidence band], "model1.svg", 8),
+  [],
+
+  tag[Figure 1],
+  fig([Self-reported loneliness (1–4, jittered) by hours online per day, every respondent. #r[Model 1 line] with its 95% confidence band], "model1.svg", 8),
 
   small[3 Model 2 \ #tag[#sym.plus `agea`]],
   model2,
@@ -124,7 +120,10 @@
 
   small[5 Model 4 \ #tag[#sym.plus interaction]],
   model4,
-  fig([Figure 2 Model 4 lines for paid work at #r[age 30], age 47 (dashed) and #text(fill: grey)[age 65 (dotted)]], "model4.svg", 8),
+  [],
+
+  tag[Figure 2],
+  fig([The same respondents with the Model 4 lines for paid work at #r[age 30], age 47 (dashed) and #text(fill: grey)[age 65 (dotted)]], "model4.svg", 8),
 
   // table 1 across the text and figure columns
   tag[Table 1],
@@ -141,10 +140,7 @@
   // 7 two further readings of Model 3
   small[7 Model 3 \ #tag[Adjusted \ means]],
   adjusted_means,
-  {
-    group-table
-    block(width: col-c, note[Mean self-reported loneliness by main activity. Adjusted: Model 3 at the overall mean hours and age.])
-  },
+  [],
 
   tag[Standardised coefficients],
   standardised,

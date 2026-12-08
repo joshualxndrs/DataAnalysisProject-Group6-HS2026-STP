@@ -132,11 +132,6 @@ group_means <- analysis %>%
                                                       age       = mean(analysis$age),
                                                       activity  = activity)))
 print(as.data.frame(group_means), digits = 4)
-# Export the group sizes and the two means for Table 2 of the report.
-group_means %>%
-  transmute(activity, n, raw_mean = sprintf("%.3f", raw_mean),
-            adjusted_mean = sprintf("%.3f", adjusted_mean)) %>%
-  write_csv("figures/group_means.csv")
 # Check age overlap for interpreting comparisons at a common age.
 analysis %>% group_by(activity) %>%
   summarise(n = n(), youngest = min(age), oldest = max(age)) %>% print()
@@ -157,21 +152,15 @@ red  <- "#b2182b"
 grey <- "#666666"
 
 # Each figure is saved at the exact size of its slot in the report (report2.typ).
-figure_width <- 2.14    # inches, the figure column
+figure_width <- 5.82    # inches, the text and figure columns together
 line_height  <- 0.153   # inches, one line of text in the report
 
-# Font: the report's font, read from Report/fonts so the figures match the text.
-# Without that file the system sans-serif is used.
-font_file <- "../../Report/fonts/ABCArealVariable.ttf"
-if (file.exists(font_file)) systemfonts::register_font("ABC Areal", plain = font_file)
-font <- if (file.exists(font_file)) "ABC Areal" else "sans"
-
 # Theme: only the axis numbers are drawn; the captions in the report name the variables.
-plot_theme <- theme_void(base_family = font) +
+plot_theme <- theme_void() +
   theme(axis.text = element_text(colour = grey, size = 7),
         legend.position = "none",
         plot.margin = margin(4, 2, 0, 0))
-hours_axis <- scale_x_continuous(breaks = seq(0, 15, 5), labels = paste0(seq(0, 15, 5), "h"))
+hours_axis <- scale_x_continuous(breaks = seq(0, 18, 2), labels = paste0(seq(0, 18, 2), "h"))
 lonely_axis <- scale_y_continuous(breaks = 1:4, limits = c(0.7, 4.3), expand = c(0, 0))
 
 # svglite writes SVG files on every system; base R's svg device is the fallback.
@@ -184,10 +173,10 @@ save_fig <- function(p, file, lines) {   # height in lines of the report
 # Figure 1: every respondent, with the Model 1 line and its 95% confidence band.
 set.seed(6)
 p1 <- ggplot(analysis, aes(net_hours, lonely)) +
-  geom_jitter(width = 0.06, height = 0.12, size = 0.6, alpha = 0.25, stroke = 0,
+  geom_jitter(width = 0.06, height = 0.12, size = 0.8, alpha = 0.3, stroke = 0,
               colour = ink) +
   geom_smooth(method = "lm", formula = y ~ x, se = TRUE,
-              colour = red, fill = red, alpha = 0.2, linewidth = 0.5) +
+              colour = red, fill = red, alpha = 0.2, linewidth = 0.6) +
   hours_axis + lonely_axis + plot_theme
 save_fig(p1, "model1.svg", lines = 8)
 
@@ -203,10 +192,10 @@ prediction_data$age_label <- factor(prediction_data$age, levels = age_values,
                                     labels = paste("Age", age_values))
 set.seed(6)
 p4 <- ggplot(analysis, aes(net_hours, lonely)) +
-  geom_jitter(width = 0.06, height = 0.12, size = 0.6, alpha = 0.18, stroke = 0,
+  geom_jitter(width = 0.06, height = 0.12, size = 0.8, alpha = 0.2, stroke = 0,
               colour = ink) +
   geom_line(data = prediction_data, aes(y = fit, colour = age_label, linetype = age_label),
-            linewidth = 0.5) +
+            linewidth = 0.6) +
   scale_colour_manual(values = c(red, ink, grey)) +                    # age 30, 47, 65
   scale_linetype_manual(values = c("solid", "dashed", "dotted")) +
   hours_axis + lonely_axis + plot_theme

@@ -1,8 +1,8 @@
 // THE TEXT OF THE REPORT. This is the only file to edit when writing.
 //
 // Each section is a #let name = [ ... ]; write full sentences inside the brackets.
-// The layout (report2.typ) places each section beside its figure or table.
-// Run report2.R from this directory to regenerate the figures and tables, then compile
+// The layout (report2.typ) places the sections on the grid, with the figures and the table between them.
+// Run report2.R from this directory to regenerate the figures and the table, then compile
 // from this directory: typst compile --root ../.. --font-path ../../Report/fonts report2.typ
 // Every number in the text is printed by report2.R. After a change, check the page count.
 
@@ -11,143 +11,164 @@
 
 // 1 VARIABLES: what is kept from Report 1 and the one analysis sample
 #let sample = [
-  We use ESS 11 Switzerland and retain Report 1’s loneliness item (`fltlnl`,
-  1–4) and typical daily internet time (`netustm`), expressed here in hours.
-  All four models use the same 1,204 respondents with complete responses, six fewer than the
-  paired sample in Report 1.
+  The analysis keeps the question, the data and both variables of Report 1,
+  which are the European Social Survey Round 11 for Switzerland, the loneliness
+  item `fltlnl` on its scale from 1 to 4, and the daily internet time
+  `netustm`, converted here to hours. All four models are fitted to the same
+  1,204 respondents with a valid answer on every variable, six fewer than
+  the 1,210 respondents of the Report 1 t-test.
 ]
 
 // the continuous control: why, confounder or mediator, expectation, limitation
 #let control = [
-  Age (`agea`) is a plausible confounder because internet use may vary with
-  work, education and familiarity with technology across age groups. Age is
-  also related to life circumstances, including health and social networks,
-  which may be associated with loneliness. Internet use cannot change a
-  respondent's age, so age is not a mediator of this association. We expect
-  adjustment for age to change the association. A limitation is that age is
-  only a rough proxy for these circumstances: people of the same age can differ
-  greatly in health, social networks and familiarity with technology.
+  Age in years (`agea`) is the continuous control, because time online may
+  vary across age groups with work, education and familiarity with technology,
+  while health and social networks, which bear on loneliness, change over the
+  life course. Age is treated as a confounder, since time online cannot alter
+  a respondent's age and age therefore cannot lie on the path from internet
+  use to loneliness. Adjustment for age was expected to change the association
+  found in Report 1. The limitation of age is that it stands in for these
+  circumstances only roughly, since respondents of the same age differ widely
+  in health, social networks and familiarity with technology.
 ]
 
 // the categorical variable: why, confounder or mediator, expectation, limitation
 #let categorical = [
-  Main activity (`mnactic`) is another plausible confounder: work, education
-  and retirement may shape both time online and opportunities for social
-  contact; we treat activity as a confounder rather than a consequence of use,
-  although the survey cannot establish the causal order. We expect adjustment
-  for activity to change, potentially
-  attenuate, the internet-use association if it reflects these differences.
-  A limitation of this activity measure is its broad categories: “Other”
-  combines housework, unemployment and permanent illness or disability, so
-  its coefficient cannot describe any one of these circumstances.
+  Main activity in the past seven days (`mnactic`) is the categorical
+  variable, entered as paid work, retirement, education and a residual group
+  named Other. Activity is treated as a confounder because work, education and
+  retirement shape both the hours spent online and the opportunities for
+  social contact, although a survey that observes each respondent once cannot
+  establish whether activity precedes internet use. Adjustment for activity
+  was expected to change the internet-use slope and probably to reduce it. The
+  limitation of the measure is the breadth of the Other group, which combines
+  housework, unemployment and permanent illness or disability, so that its
+  coefficient describes none of these circumstances on its own.
 ]
 
 // the interaction of internet use with age: the expectation stated in advance
 #let interaction = [
-  We expected a stronger positive internet-use slope at younger ages, where
-  heavy use might replace in-person contact.
+  The interaction joins internet use with age. The slope of loneliness on
+  hours was expected to be more strongly positive at younger ages, where heavy
+  use might replace contact in person.
 ]
 
+// 2 MODEL 1: equation, slope, test, interval, r, r², conditional SD; comparison with Report 1
 #let model1 = [
-  Model 1 predicts loneliness = 1.2877 + 0.00625 × daily hours online. The
-  slope is 0.00625 (SE 0.00542; t(1202) = 1.15, p = 0.250; 95% CI −0.00439
-  to 0.01689). The correlation is 0.033, R² is 0.0011, and the conditional
-  standard deviation is 0.617. As in Report 1, the estimated association is
-  positive but small and not statistically significant. Unlike the mean-split
-  t-test, regression uses the hours within each group and estimates a linear
-  change per hour.
+  Model 1 predicts loneliness as 1.2877 + 0.00625 × hours online per day, so
+  that each additional hour corresponds to 0.00625 points on the scale from 1
+  to 4 (SE 0.00542, t(1202) = 1.15, p = 0.250, 95% CI −0.00439 to 0.01689).
+  The correlation r is 0.033, r² is 0.0011 and the conditional standard
+  deviation is 0.617 points (Figure 1). The regression points the same way as
+  the t-test of Report 1, where respondents above the mean of internet time
+  reported 0.02 points more loneliness (t = 0.63, p = 0.527). The regression
+  adds an estimate of the change per hour, because it uses the hours of every
+  respondent, whereas the split at the mean reduced those hours to two groups.
 ]
 
+// 3 MODEL 2: partial slope, its change, the pattern from the readings
 #let model2 = [
-  Controlling for age, the internet-use slope is 0.00122 (SE 0.00582;
-  t(1201) = 0.21, p = 0.834); R² is 0.0057. It falls by 0.00503 points per
-  hour from Model 1, about 80% of the original estimate. This attenuation is
-  consistent with age confounding part of the association, rather than proof
-  of it: both estimates are imprecise and other explanations remain possible.
+  With age held constant, the partial slope of internet use is 0.00122 points
+  per hour (SE 0.00582, t(1201) = 0.21, p = 0.834) and R² rises to 0.0057. The
+  slope therefore falls by 0.00503 points, about 80% of its Model 1 value,
+  once age enters the model. Hours online and age correlate at −0.37 and the
+  age coefficient is negative, so that younger respondents are both online for
+  longer and slightly lonelier, which is the pattern of a spurious association
+  produced by a confounder. Both slopes are too imprecise to separate
+  confounding from chance, and the answer to the research question moves
+  further towards no association.
 ]
 
+// 4 MODEL 3: baseline and why, each dummy as a difference, what a new baseline changes
 #let model3 = [
-  Paid work is the baseline because it is the largest activity group and a
-  useful reference. At the same age and internet use, predicted loneliness is
-  0.054 points higher for retired respondents, 0.230 higher for those in
-  education and 0.303 higher for the heterogeneous Other group. These
-  comparisons rely on the model's assumption that activity differences are
-  constant across age and internet use; overlap between groups is limited.
-  Changing the baseline would change the intercept and dummy coefficients,
-  but not fitted values, overall fit or differences between any two groups.
+  Paid work is the baseline because it is the largest group, with 773 of the
+  1,204 respondents. At the same age and the same hours online, predicted
+  loneliness is 0.054 points higher for retired respondents than for those in
+  paid work, 0.230 points higher for respondents in education and 0.303 points
+  higher for the Other group. A different baseline would change the intercept
+  and the three dummy coefficients, each of which would then measure a
+  difference from the new baseline, while the fitted values, R², the slopes of
+  hours and age and the difference between any two groups would stay the same.
 ]
 
+// 5 MODEL 4: the interaction and its test, slopes at three ages, the two coefficients at zero
 #let model4 = [
-  The hours-by-age interaction is −0.000239 (SE 0.000413; t(1197) = −0.58,
-  p = 0.563). The slopes per additional hour are 0.0065 at age 30, 0.0025 at
-  47 and −0.0018 at 65. These ages approximate the mean and one standard
-  deviation either side. The estimated pattern is in the expected direction,
-  but the interaction is imprecise. The internet-use coefficient is its slope
-  at age zero, outside the observed age range of 15–90; it is not a meaningful
-  adult comparison. The age coefficient is its slope at zero hours, a possible
-  value but absent from this sample, so it also requires extrapolation.
+  The interaction between hours online and age is −0.000239 (SE 0.000413,
+  t(1197) = −0.58, p = 0.563). The slope per additional hour is therefore
+  0.0065 at age 30, 0.0025 at age 47 and −0.0018 at age 65, ages chosen
+  because 47 is the sample mean and 30 and 65 lie about one standard deviation
+  below and above it (Figure 2). The direction matches the expectation of a
+  steeper slope among the young, although an interaction this imprecise gives
+  the expectation no support. The coefficient of hours in Model 4 is the slope
+  at age zero, which lies outside the observed ages of 15 to 90 and therefore
+  describes no respondent. The coefficient of age is the slope of age at zero
+  hours online, a value that could occur and that no respondent in this sample
+  reports.
 ]
 
+// 6 COMPARISON: the model kept, the F tests against the ranking criteria, where they disagree
 #let comparison = [
-  Provisionally, we prefer Model 3: adding activity improves fit over Model 2
-  (F(3, 1198) = 10.84, p < 0.001), while adding the interaction does not
-  (F(1, 1197) = 0.335, p = 0.563). Model 3 has the lowest AIC and BIC and
-  highest adjusted R² of the four; the small increase in ordinary R² for Model 4
-  does not outweigh its extra parameter. These criteria favour fit and
-  parsimony, not a causal interpretation. At the Model 1-to-2 step, AIC and
-  the F test favour adding age, whereas BIC slightly favours Model 1. We give
-  more weight to the joint evidence across all four models, including the
-  activity F test and Model 3’s lower AIC and BIC, rather than BIC's modest
-  preference between the first two models alone.
+  Model 3 is the model to keep, because activity is the one addition that
+  every statistic in Table 1 supports. The F test, the only significance test
+  among these statistics, shows that the activity dummies improve on Model 2
+  (F(3, 1198) = 10.84, p < 0.001) and that the interaction adds nothing
+  detectable to Model 3 (F(1, 1197) = 0.33, p = 0.563). The ranking criteria
+  agree, since Model 3 has the lowest AIC, the lowest BIC and the highest
+  adjusted R², while the rise in R² from Model 3 to Model 4 is the rise that
+  any added term produces. The statistics disagree on the addition of age,
+  which the F test (p = 0.019) and AIC favour and which BIC, with its heavier
+  penalty per parameter, ranks slightly below Model 1. Age stays in the model
+  because the F test is the only test of that step. The choice rests on fit
+  and parsimony and carries no causal interpretation.
 ]
 
 // 7 FURTHER READINGS of Model 3
 #let adjusted_means = [
-  At the overall mean hours and age, Model 3’s adjusted means are 1.256 for
-  paid work, 1.310 retired, 1.486 education and 1.559 Other; the corresponding
-  raw means are 1.264, 1.263, 1.532 and 1.565. Adjustment changes the means
-  because the groups differ in age and internet use. The common age of 47.4
-  lies outside the observed ranges of the retired group (59–90) and education
-  group (15–41), so their adjusted means at that age extrapolate beyond
-  observed ages.
-  Model 3 gives these adjusted means in the additive model before adding the
-  interaction. Model 4 can also give adjusted means at specified ages and
-  hours, but its internet-use slope depends on age. Because its interaction
-  does not involve activity, activity differences remain constant in both models.
+  At the overall means of 3.93 hours online and 47.4 years, Model 3 gives
+  adjusted means of 1.256 for paid work, 1.310 for the retired, 1.486 for
+  education and 1.559 for Other, against raw means of 1.264, 1.263, 1.532 and
+  1.565. The two sets differ because the groups differ in age and in hours
+  online, which the adjusted means hold at a common value. The common age lies
+  outside the observed ages of the retired (59 to 90) and of the respondents
+  in education (15 to 41), so that both adjusted means extrapolate the model
+  beyond the data. The adjusted means come from Model 3 because Model 3 is
+  additive, with one slope of hours for every respondent, whereas the slope of
+  hours in Model 4 changes with age.
 ]
 
 #let standardised = [
-  The standardised partial coefficients are 0.0195 for internet use and
-  −0.0435 for age; age has the larger absolute standardised association.
-  Unstandardised coefficients use different units, making their magnitudes
-  unsuitable for this comparison. We do not standardise dummies or the
-  interaction: their coefficients have different interpretations from a
-  one-standard-deviation change in a quantitative predictor.
+  The standardised coefficients of Model 3 are 0.0195 for hours online and
+  −0.0435 for age, so that age has the larger partial association. The
+  unstandardised coefficients cannot answer that question, because one is a
+  change per hour and the other a change per year. The dummies and the
+  interaction are left unstandardised, because a standard deviation of a
+  variable coded 0 or 1, or of a product of two variables, describes no
+  difference that a respondent could show.
 ]
 
+// 8 INTERPRETATION: the preferred model in the units of the variables, and against Report 1
 #let interpretation = [
-  In our provisional Model 3, one additional hour online is associated with
-  0.0037 points higher predicted loneliness on the 1–4 scale, holding age and
-  activity constant. This small estimate does not establish a meaningful
-  association. Our answer remains similar to Report 1’s small, uncertain
-  group difference, but now uses the full hours measure and accounts for two
-  additional variables.
+  Model 3 answers the research question with an association close to zero. One
+  additional hour online per day goes with 0.0037 points more loneliness on
+  the scale from 1 to 4 at the same age and activity (p = 0.529), so that even
+  five additional hours correspond to less than 0.02 points. The answer
+  matches that of Report 1 and now rests on more of the data, because the
+  regression uses the hours in full and holds age and activity constant.
 ]
 
+// 9 LIMITATIONS: specific to this analysis
 #let limitations = [
-  Loneliness is a single, coarse four-category measure for the past week;
-  internet time is self-reported, includes work, and was asked only of frequent
-  users, so the findings do not represent infrequent users. Requiring complete
-  responses also excludes six respondents from the Report 1 paired sample.
-  Health and social ties may be related to both internet use and loneliness,
-  but their causal roles are difficult to establish. Poor health might limit
-  social contact and change internet use, making it a plausible confounder;
-  however, current health might itself be influenced by internet use or
-  loneliness. Similarly, existing social ties might shape both internet use
-  and loneliness, while internet use might also change those ties, which could
-  then relate to loneliness. In the latter case, adjusting for social ties
-  could remove part of the association we want to study. This cross-sectional
-  survey cannot establish the order of these relationships. Socioeconomic
-  circumstances are another possible unmeasured influence. Our estimates do
-  not establish causation.
+  The loneliness item is a single question about the past week with four
+  answer categories, of which about three quarters of respondents choose the
+  lowest, so that a linear model finds little variance to explain. Internet
+  time is self-reported, includes use at work and was asked only of
+  respondents who are online most days or every day, so that the estimates
+  describe regular internet users. The requirement of complete answers removes
+  six respondents of the Report 1 sample. Health and existing social ties are
+  unmeasured and plausibly related to both variables. Poor health may limit
+  contact and change internet use, which would make health a confounder,
+  whereas internet use may itself alter social ties, in which case adjustment
+  for those ties would remove part of the association under study. The survey
+  observes each respondent once, so that none of these estimates establishes
+  the order of events or a causal effect.
 ]
