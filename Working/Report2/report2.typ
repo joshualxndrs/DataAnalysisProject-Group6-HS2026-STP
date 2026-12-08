@@ -1,4 +1,5 @@
-// THE LAYOUT of Report 2: the grid of Report 1; figures and the model table run across the text and figure columns.
+// THE LAYOUT of Report 2: the grid of Report 1. Small tables stand beside the text that reads them;
+// the figures and the model table run across the text and figure columns.
 // The text lives in content.typ (edit that file to write); the tables and figures come from report2.R.
 //
 // Build: run report2.R from this directory first (it writes the figures and tables to figures/),
@@ -61,6 +62,16 @@
 #let thousands(s) = if s.len() > 3 { s.slice(0, -3) + "," + s.slice(-3) } else { s }
 #let model-rows = csv("figures/model_table.csv").slice(1)
 #let n-models = thousands(model-rows.at(7).at(1))
+#let group-rows = csv("figures/group_means.csv").slice(1)
+// n.name gives a number from numbers.csv as text, e.g. n.m1_slope
+#let n = {
+  let d = (:)
+  for row in csv("figures/numbers.csv").slice(1) { d.insert(row.at(0), minus(row.at(1))) }
+  d
+}
+// a small table for the figure column: the first cells are its header row
+#let tbl(columns, ..cells) = small(table(columns: columns, stroke: none, inset: 0pt,
+  align: (x, y) => if x == 0 { left } else { right }, ..cells))
 #let term-labels = ("R2": [R²], "Adjusted R2": [Adjusted R²], "Hours x age": [Hours × age],
   "F vs previous": [F against previous (df)], "F test p": [p of that F test])
 #let model-row(row) = {
@@ -105,14 +116,31 @@
   // 2 to 5, the four models
   small[2 Model 1 \ #tag[`netustm`]],
   model1,
-  [],
+  tbl((1.6fr, 1fr),
+    [Table 1 Slope of hours], [Model 1], rule,
+    [Slope], n.m1_slope,
+    [Standard error], n.m1_se,
+    [t (df #n.m1_df)], n.m1_t,
+    [p], n.m1_p,
+    [95% CI, lower], n.m1_ci_lo,
+    [95% CI, upper], n.m1_ci_hi,
+    [r], n.m1_r,
+    [r²], n.m1_r2,
+    [Conditional SD], n.m1_sd, rule),
 
   tag[Figure 1],
   fig([Self-reported loneliness (1–4, jittered) by hours online per day, every respondent. #r[Model 1 line] with its 95% confidence band], "model1.svg", 8),
 
   small[3 Model 2 \ #tag[#sym.plus `agea`]],
   model2,
-  [],
+  tbl((1.4fr, 1fr, 1fr),
+    [Table 2 Slope], [Model 1], [Model 2], rule,
+    [Slope], n.m1_slope, n.m2_slope,
+    [Standard error], n.m1_se, n.m2_se,
+    [t], n.m1_t, n.m2_t,
+    [p], n.m1_p, n.m2_p,
+    [R²], n.m1_r2, n.m2_r2, rule,
+    [Change of slope], [], n.slope_change),
 
   small[4 Model 3 \ #tag[#sym.plus `mnactic`]],
   model3,
@@ -120,13 +148,17 @@
 
   small[5 Model 4 \ #tag[#sym.plus interaction]],
   model4,
-  [],
+  tbl((1.6fr, 1fr),
+    [Table 3 Slope of hours], [Model 4], rule,
+    [At age 30], n.slope_30,
+    [At age 47], n.slope_47,
+    [At age 65], n.slope_65, rule),
 
   tag[Figure 2],
   fig([The same respondents with the Model 4 lines for paid work at #r[age 30], age 47 (dashed) and #text(fill: grey)[age 65 (dotted)]], "model4.svg", 8),
 
   // table 1 across the text and figure columns
-  tag[Table 1],
+  tag[Table 4],
   grid.cell(colspan: 2, {
     model-table
     block(width: wide, note[Each F test compares a model with the one before it; Model 1 is compared with the model that has only an intercept.])
@@ -140,11 +172,16 @@
   // 7 two further readings of Model 3
   small[7 Model 3 \ #tag[Adjusted \ means]],
   adjusted_means,
-  [],
+  tbl((1.5fr, 0.8fr, 1fr, 1fr),
+    [Table 5 Means], [N], [Raw], [Adjusted], rule,
+    ..group-rows.flatten(), rule),
 
   tag[Standardised coefficients],
   standardised,
-  [],
+  tbl((1.6fr, 1fr),
+    [Table 6 Standardised], [Model 3], rule,
+    [Hours online], n.std_hours,
+    [Age], n.std_age, rule),
 
   // 8 and 9, interpretation and limitations
   small[8 Interpretation],

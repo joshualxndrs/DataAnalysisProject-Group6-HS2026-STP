@@ -149,6 +149,34 @@ coef(m3)[c("net_hours", "age")] * c(sd(analysis$net_hours), sd(analysis$age)) / 
 sapply(analysis[c("net_hours", "age", "lonely")], sd)
 
 
+# 5.3 numbers for the small tables beside the text of the report (report2.typ reads these files)
+group_means %>%
+  transmute(activity, n, raw_mean = sprintf("%.3f", raw_mean),
+            adjusted_mean = sprintf("%.3f", adjusted_mean)) %>%
+  write_csv("figures/group_means.csv")
+
+s1 <- coef(summary(m1))["net_hours", ]   # estimate, standard error, t and p of the Model 1 slope
+s2 <- coef(summary(m2))["net_hours", ]   # the same for Model 2
+slopes_by_age <- coef(m4)["net_hours"] + coef(m4)["net_hours:age"] * c(30, 47, 65)
+std <- coef(m3)[c("net_hours", "age")] * c(sd(analysis$net_hours), sd(analysis$age)) / sd(analysis$lonely)
+numbers <- c(
+  m1_slope = sprintf("%.5f", s1[1]), m1_se = sprintf("%.5f", s1[2]),
+  m1_t = sprintf("%.2f", s1[3]), m1_df = df.residual(m1), m1_p = sprintf("%.3f", s1[4]),
+  m1_ci_lo = sprintf("%.5f", confint(m1)["net_hours", 1]),
+  m1_ci_hi = sprintf("%.5f", confint(m1)["net_hours", 2]),
+  m1_r = sprintf("%.3f", cor(analysis$net_hours, analysis$lonely)),
+  m1_r2 = sprintf("%.4f", summary(m1)$r.squared), m1_sd = sprintf("%.3f", sigma(m1)),
+  m2_slope = sprintf("%.5f", s2[1]), m2_se = sprintf("%.5f", s2[2]),
+  m2_t = sprintf("%.2f", s2[3]), m2_p = sprintf("%.3f", s2[4]),
+  m2_r2 = sprintf("%.4f", summary(m2)$r.squared),
+  slope_change = sprintf("%.5f", s2[1] - s1[1]),
+  slope_30 = sprintf("%.4f", slopes_by_age[1]), slope_47 = sprintf("%.4f", slopes_by_age[2]),
+  slope_65 = sprintf("%.4f", slopes_by_age[3]),
+  std_hours = sprintf("%.4f", std[1]), std_age = sprintf("%.4f", std[2]))
+write.csv(data.frame(name = names(numbers), value = numbers), "figures/numbers.csv", row.names = FALSE)
+numbers
+
+
 ##### ------- 6: plots (Marlo) ------- #####
 
 # All figures use the same respondents as the four models. Jitter
