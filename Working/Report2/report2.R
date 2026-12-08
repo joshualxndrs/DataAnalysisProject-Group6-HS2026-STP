@@ -3,7 +3,7 @@
 
 library(tidyverse)
 
-# ("Some of the time"), every column in ess11 is read as text
+# Read all columns as text to preserve the ESS response labels.
 ess <- read_csv("ESS11_CHData.csv", col_types = cols(.default = col_character()))
 
 
@@ -13,14 +13,19 @@ ess <- read_csv("ESS11_CHData.csv", col_types = cols(.default = col_character())
 lonely_levels <- c("None or almost none of the time", "Some of the time",
                    "Most of the time", "All or almost all of the time")
 main_groups   <- c("Paid work", "Retired", "Education")
+other_groups  <- c("Community or military service", "Housework, looking after children, others",
+                   "Other", "Permanently sick or disabled", "Unemployed, looking for job",
+                   "Unemployed, not looking for job")
 
 ess <- ess %>%
   mutate(lonely    = as.integer(factor(fltlnl, levels = lonely_levels)),  # DV: 1 = none ... 4 = all
          net_min   = suppressWarnings(as.numeric(netustm)),               # IV: minutes online per day
          net_hours = net_min / 60,                                        # IV in hours, for the models
          age       = suppressWarnings(as.numeric(agea)),                  # control: age in years
-         activity  = ifelse(mnactic %in% main_groups, mnactic, "Other"),  # categorical: 4 groups
-         activity  = ifelse(mnactic == "Don't know", NA, activity),
+         # Only named valid responses enter Other; missing or unexpected labels stay NA.
+         activity  = case_when(mnactic %in% main_groups ~ mnactic,
+                               mnactic %in% other_groups ~ "Other",
+                               .default = NA_character_),
          activity  = factor(activity, levels = c(main_groups, "Other")))  # paid work first = baseline
 
 table(ess$fltlnl, ess$lonely, useNA = "ifany")      # check: every answer maps to one number
@@ -77,58 +82,11 @@ coef_panel <- lapply(models, function(m) as_tibble(coef(summary(m)), rownames = 
   select(model, term, cell) %>%
   pivot_wider(names_from = model, values_from = cell)
 print(as.data.frame(coef_panel))
-#                term              m1               m2               m3               m4
-# 1       (Intercept) 1.2877 (0.0278)  1.4272 (0.0655)  1.3129 (0.0785)  1.2721 (0.1055)
-# 2         net_hours 0.0062 (0.0054)  0.0012 (0.0058)  0.0037 (0.0058)  0.0137 (0.0183)
-# 3               age            <NA> -0.0025 (0.0011) -0.0015 (0.0015) -0.0006 (0.0022)
-# 4   activityRetired            <NA>             <NA>  0.0542 (0.0642)  0.0380 (0.0700)
-# 5 activityEducation            <NA>             <NA>  0.2300 (0.0799)  0.2248 (0.0804)
-# 6     activityOther            <NA>             <NA>  0.3032 (0.0590)  0.3007 (0.0592)
-# 7     net_hours:age            <NA>             <NA>             <NA> -0.0002 (0.0004)
 
 # 4.2 F test of each model against the one before it
 m0      <- lm(lonely ~ 1, data = analysis)
 f_tests <- list(anova(m0, m1), anova(m1, m2), anova(m2, m3), anova(m3, m4))
 f_tests
-# [[1]]
-# Analysis of Variance Table
-#
-# Model 1: lonely ~ 1
-# Model 2: lonely ~ net_hours
-#   Res.Df    RSS Df Sum of Sq      F Pr(>F)
-# 1   1203 458.58
-# 2   1202 458.07  1   0.50563 1.3268 0.2496
-#
-# [[2]]
-# Analysis of Variance Table
-#
-# Model 1: lonely ~ net_hours
-# Model 2: lonely ~ net_hours + age
-#   Res.Df    RSS Df Sum of Sq      F  Pr(>F)
-# 1   1202 458.07
-# 2   1201 455.97  1    2.1005 5.5325 0.01883 *
-# ---
-# Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-#
-# [[3]]
-# Analysis of Variance Table
-#
-# Model 1: lonely ~ net_hours + age
-# Model 2: lonely ~ net_hours + age + activity
-#   Res.Df    RSS Df Sum of Sq      F    Pr(>F)
-# 1   1201 455.97
-# 2   1198 443.92  3    12.051 10.841 4.982e-07 ***
-# ---
-# Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-#
-# [[4]]
-# Analysis of Variance Table
-#
-# Model 1: lonely ~ net_hours + age + activity
-# Model 2: lonely ~ net_hours + age + activity + net_hours:age
-#   Res.Df    RSS Df Sum of Sq     F Pr(>F)
-# 1   1198 443.92
-# 2   1197 443.80  1   0.12419 0.335 0.5629
 
 # 4.3 lower panel with fit and F test
 fit_panel <- mapply(function(m, f) c(N      = nobs(m),
@@ -142,16 +100,25 @@ fit_panel <- mapply(function(m, f) c(N      = nobs(m),
                                      P      = f$`Pr(>F)`[2]),
                     models, f_tests)
 round(fit_panel, 4)
-#               m1        m2        m3        m4
-# N      1204.0000 1204.0000 1204.0000 1204.0000
-# R2        0.0011    0.0057    0.0320    0.0322
-# adj_R2    0.0003    0.0040    0.0279    0.0274
-# AIC    2259.2857 2255.7522 2229.5032 2231.1663
-# BIC    2274.5660 2276.1258 2265.1570 2271.9135
-# F         1.3268    5.5325   10.8406    0.3350
-# df1       1.0000    1.0000    3.0000    1.0000
-# df2    1202.0000 1201.0000 1198.0000 1197.0000
-# P         0.2496    0.0188    0.0000    0.5629
+
+# Export the complete table for the Typst report. F tests compare each model
+# with its predecessor (Model 1 is compared with the intercept-only model).
+dir.create("figures", showWarnings = FALSE)
+coefficient_labels <- c("Intercept", "Internet hours", "Age", "Retired", "Education",
+                        "Other", "Hours × age")
+table_coefficients <- coef_panel %>%
+  mutate(term = coefficient_labels,
+         across(starts_with("m"), ~replace_na(.x, "–")))
+format_fit <- function(x) {
+  c(as.character(x["N"]), sprintf("%.4f", x["R2"]),
+    sprintf("%.4f", x["adj_R2"]), sprintf("%.1f", x["AIC"]),
+    sprintf("%.1f", x["BIC"]), sprintf("%.2f (%.0f, %.0f)", x["F"], x["df1"], x["df2"]),
+    ifelse(x["P"] < 0.001, "<0.001", sprintf("%.3f", x["P"])))
+}
+fit_rows <- as_tibble(as.data.frame(apply(fit_panel, 2, format_fit))) %>%
+  mutate(term = c("N", "R²", "Adjusted R²", "AIC", "BIC", "F vs previous", "F test p"),
+         .before = 1)
+write_csv(bind_rows(table_coefficients, fit_rows), "figures/model_table.csv")
 
 
 ##### ------- 5: adjusted means and standardised coefficients, from Model 3 (Ole) ------- #####
@@ -164,27 +131,19 @@ group_means <- analysis %>%
                                                       age       = mean(analysis$age),
                                                       activity  = activity)))
 print(as.data.frame(group_means), digits = 4)
-#    activity   n mean_hours mean_age raw_mean adjusted_mean
-# 1 Paid work 773      4.499    43.36    1.264         1.256
-# 2   Retired 228      1.548    72.56    1.263         1.310
-# 3 Education  79      5.270    20.23    1.532         1.486
-# 4     Other 124      3.920    43.67    1.565         1.559
+# Check age overlap for interpreting comparisons at a common age.
+analysis %>% group_by(activity) %>%
+  summarise(n = n(), youngest = min(age), oldest = max(age)) %>% print()
 colMeans(analysis[c("net_hours", "age")])
-# net_hours       age
-#  3.931049 47.403654
 
 # 5.2 standardised coefficients of net_hours and age
 coef(m3)[c("net_hours", "age")] * c(sd(analysis$net_hours), sd(analysis$age)) / sd(analysis$lonely)
-#   net_hours         age
-#  0.01949705 -0.04349090
 sapply(analysis[c("net_hours", "age", "lonely")], sd)
-#  net_hours        age     lonely
-#  3.2812207 17.7876507  0.6174102
 
 
 ##### ------- 6: plots (Marlo) ------- #####
 
-# Both figures use the same complete-case sample as the four models. Jitter
+# All figures use the same respondents as the four models. Jitter
 # separates overlapping answers visually; the fitted lines use unjittered data.
 dir.create("figures", showWarnings = FALSE)
 ink <- "#1a1a1a"
@@ -201,8 +160,8 @@ set.seed(6)
 p1 <- ggplot(analysis, aes(net_hours, lonely)) +
   geom_jitter(width = 0.06, height = 0.08, size = 0.7, alpha = 0.17,
               colour = ink) +
-  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
-              colour = red, linewidth = 0.7) +
+  geom_smooth(method = "lm", formula = y ~ x, se = TRUE,
+              colour = red, fill = red, alpha = 0.15, linewidth = 0.7) +
   scale_y_continuous(breaks = 1:4, limits = c(0.85, 4.15)) +
   labs(x = "Internet use on a typical day (hours)",
        y = "Loneliness in the past week (1–4)") + plot_theme
