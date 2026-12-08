@@ -1,16 +1,24 @@
-// Write the report here, between the square brackets of each section.
-// Replace the prompts with full sentences. Keep the section names unchanged:
-// report2.typ places each section in the layout beside the appropriate figures.
-// Run report2.R from this directory to regenerate the plots. Then compile from
-// this directory: typst compile --root ../.. --font-path ../../Report/fonts report2.typ
-// Review the compiled PDF for page count and layout before submission.
+// THE TEXT OF THE REPORT. This is the only file to edit when writing.
+//
+// Each section is a #let name = [ ... ]; write full sentences inside the brackets.
+// The layout (report2.typ) places each section beside its figure or table.
+// Run report2.R from this directory to regenerate the figures and tables, then compile
+// from this directory: typst compile --root ../.. --font-path ../../Report/fonts report2.typ
+// Every number in the text is printed by report2.R. After a change, check the page count.
 
-#let variables = [
-  We use ESS 11 Switzerland and retain Report 1's loneliness item (`fltlnl`,
+#let title = [Is people's internet use associated \ with their feeling of loneliness?]   // the research question is the title
+#let authors = [Gabriele Pizzi, Clara Roth, Ole Handschug, Joshua Silalahi]
+
+// 1 VARIABLES: what is kept from Report 1 and the one analysis sample
+#let sample = [
+  We use ESS 11 Switzerland and retain Report 1’s loneliness item (`fltlnl`,
   1–4) and typical daily internet time (`netustm`), expressed here in hours.
   All four models use the same 1,204 respondents with complete responses, six fewer than the
   paired sample in Report 1.
+]
 
+// the continuous control: why, confounder or mediator, expectation, limitation
+#let control = [
   Age (`agea`) is a plausible confounder because internet use may vary with
   work, education and familiarity with technology across age groups. Age is
   also related to life circumstances, including health and social networks,
@@ -19,6 +27,10 @@
   adjustment for age to change the association. A limitation is that age is
   only a rough proxy for these circumstances: people of the same age can differ
   greatly in health, social networks and familiarity with technology.
+]
+
+// the categorical variable: why, confounder or mediator, expectation, limitation
+#let categorical = [
   Main activity (`mnactic`) is another plausible confounder: work, education
   and retirement may shape both time online and opportunities for social
   contact; we treat activity as a confounder rather than a consequence of use,
@@ -27,9 +39,13 @@
   attenuate, the internet-use association if it reflects these differences.
   A limitation of this activity measure is its broad categories: “Other”
   combines housework, unemployment and permanent illness or disability, so
-  its coefficient cannot describe any one of these circumstances. We expected
-  a stronger positive internet-use slope at younger ages, where heavy use might
-  replace in-person contact.
+  its coefficient cannot describe any one of these circumstances.
+]
+
+// the interaction of internet use with age: the expectation stated in advance
+#let interaction = [
+  We expected a stronger positive internet-use slope at younger ages, where
+  heavy use might replace in-person contact.
 ]
 
 #let model1 = [
@@ -81,12 +97,13 @@
   parsimony, not a causal interpretation. At the Model 1-to-2 step, AIC and
   the F test favour adding age, whereas BIC slightly favours Model 1. We give
   more weight to the joint evidence across all four models, including the
-  activity F test and Model 3's lower AIC and BIC, rather than BIC's modest
+  activity F test and Model 3’s lower AIC and BIC, rather than BIC's modest
   preference between the first two models alone.
 ]
 
-#let further_readings = [
-  At the overall mean hours and age, Model 3's adjusted means are 1.256 for
+// 7 FURTHER READINGS of Model 3
+#let adjusted_means = [
+  At the overall mean hours and age, Model 3’s adjusted means are 1.256 for
   paid work, 1.310 retired, 1.486 education and 1.559 Other; the corresponding
   raw means are 1.264, 1.263, 1.532 and 1.565. Adjustment changes the means
   because the groups differ in age and internet use. The common age of 47.4
@@ -97,11 +114,13 @@
   interaction. Model 4 can also give adjusted means at specified ages and
   hours, but its internet-use slope depends on age. Because its interaction
   does not involve activity, activity differences remain constant in both models.
+]
 
-  The standardized partial coefficients are 0.0195 for internet use and
-  −0.0435 for age; age has the larger absolute standardized association.
-  Unstandardized coefficients use different units, making their magnitudes
-  unsuitable for this comparison. We do not standardize dummies or the
+#let standardised = [
+  The standardised partial coefficients are 0.0195 for internet use and
+  −0.0435 for age; age has the larger absolute standardised association.
+  Unstandardised coefficients use different units, making their magnitudes
+  unsuitable for this comparison. We do not standardise dummies or the
   interaction: their coefficients have different interpretations from a
   one-standard-deviation change in a quantitative predictor.
 ]
@@ -110,7 +129,7 @@
   In our provisional Model 3, one additional hour online is associated with
   0.0037 points higher predicted loneliness on the 1–4 scale, holding age and
   activity constant. This small estimate does not establish a meaningful
-  association. Our answer remains similar to Report 1's small, uncertain
+  association. Our answer remains similar to Report 1’s small, uncertain
   group difference, but now uses the full hours measure and accounts for two
   additional variables.
 ]
