@@ -36,8 +36,7 @@
   variable. Main activity enters the models as four groups, which are paid
   work, retired, education and Other. Work, education and retirement may shape
   both the hours online and the opportunities for social contact, so activity
-  is treated as a confounder. The survey observes each respondent once, so
-  the order of activity and internet use remains an assumption. Adjustment
+  is treated as a confounder. Adjustment
   for activity was expected to change the slope of internet use and probably
   to reduce it. The limitation of the measure is the Other group, which combines housework, unemployment, permanent illness or disability and two smaller categories, so its coefficient is an average over these different circumstances.
 ]
@@ -52,15 +51,16 @@
 
 // 2 MODEL 1: equation, slope, test, interval, r, r², conditional SD; comparison with Report 1
 #let model1 = [
-  Model 1 predicts loneliness as 1.2877 + 0.00625 × hours online per day. Each
-  additional hour therefore corresponds to 0.00625 points on the scale from 1
-  to 4. The slope is 1.15 times its standard error, and its 95% confidence interval includes zero (Table 1). The correlation r is 0.033 and the
-  conditional standard deviation is 0.617 points, so hours online explain
-  about 0.1% of the variation in loneliness (Figure 1). Report 1
-  pointed the same way, since respondents above the mean of internet time
-  reported 0.02 points more loneliness (t = 0.63, p = 0.527). The regression
-  adds the change per hour, because it uses the hours of every respondent,
-  whereas the t-test compared only two groups.
+  Model 1 predicts loneliness as 1.2877 + 0.00625 × hours online per day, so
+  each additional hour corresponds to 0.00625 points on the scale from 1 to 4.
+  The slope is 1.15 times its standard error, and its 95% confidence interval
+  includes zero (Table 1). With r = 0.033 and a conditional standard deviation
+  of 0.617 points, hours online explain about 0.1% of the variation in
+  loneliness (Figure 1). Report 1 compared mean loneliness above and below the
+  mean internet time with a Welch t-test and found 0.02 points more above the
+  mean (t = 0.63, p = 0.527). With equal means in the population, a difference
+  this large would appear in about half of all samples, so it lies within the
+  range of chance. The regression agrees and adds the change per hour.
 ]
 
 // 3 MODEL 2: partial slope, its change, the pattern from the readings
