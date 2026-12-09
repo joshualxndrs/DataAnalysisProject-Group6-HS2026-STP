@@ -11,9 +11,8 @@
 
 // 1 VARIABLES: what is kept from Report 1 and the one analysis sample
 #let sample = [
-  This report keeps the research question, the data and both variables of
-  Report 1. The data are the European Social Survey, Round 11, for
-  Switzerland. Loneliness is the item `fltlnl`, measured on a scale from
+  The research question, the data and both variables are those of Report 1, and the
+  data are the European Social Survey, Round 11, for Switzerland. Loneliness is the item `fltlnl`, measured on a scale from
   1 to 4. Internet use is the item `netustm`, the time online on a typical
   day, converted here from minutes to hours. All four models use the same 1,204
   respondents, each with a valid answer on every variable. The t-test of
@@ -72,8 +71,7 @@
   −0.37 and the age coefficient is negative, so younger respondents are on average online for longer and slightly lonelier. The fall therefore fits the pattern of
   a spurious association produced by a confounder. Both slopes are small
   against their standard errors, so chance remains a possible explanation of
-  the fall. The answer to the research question moves closer to a slope of
-  zero.
+  the fall.
 ]
 
 // 4 MODEL 3: baseline and why, each dummy as a difference, what a new baseline changes
@@ -108,25 +106,22 @@
 // 6 COMPARISON: the model kept, the F tests against the ranking criteria, where they disagree
 #let comparison = [
   The model kept is Model 3, because activity is the only addition that every
-  statistic in Table 4 supports. The F test is the only significance test
-  among these statistics. The F test shows that the activity dummies improve
+  statistic in Table 4 supports. The F test, the only significance test
+  among these statistics, shows that the activity dummies improve
   on Model 2 (F(3, 1198) = 10.84, p < 0.001) and that the improvement from the
   interaction stays within the range of chance (F(1, 1197) = 0.33, p = 0.563). AIC, BIC
   and adjusted R² rank the models and agree with the tests, since Model 3 has
-  the lowest AIC, the lowest BIC and the highest adjusted R². R² also rises from Model 3 to Model 4, because R² rises or stays level with every added term. The
-  statistics disagree on age. The F test (p = 0.019) and AIC favour adding
-  age, whereas BIC, which penalises each parameter more heavily, ranks Model 2
-  slightly below Model 1. Age stays in the model because the F test is the
-  only test of that step. The choice of Model 3 rests on fit and parsimony, and
-  its coefficients remain associations.
+  the lowest AIC, the lowest BIC and the highest adjusted R². R² also rises from Model 3 to Model 4, because R² rises or stays level with every added term. On age the statistics disagree, since the F test (p = 0.019) and AIC favour
+  adding age, whereas BIC, which penalises each parameter more heavily, ranks
+  Model 2 slightly below Model 1. Age stays in the model because the F test is
+  the only test of that step.
 ]
 
 // 7 FURTHER READINGS of Model 3
 #let adjusted_means = [
-  Table 5 gives the adjusted means of Model 3 at the overall means of 3.93
-  hours online and 47.4 years. Adjustment raises the mean of the retired group
-  from 1.263 to 1.310 and lowers the mean of the education group from 1.532 to
-  1.486. The raw and adjusted means differ because the groups differ in age
+  At the overall means of 3.93 hours online and 47.4 years, adjustment by
+  Model 3 raises the mean of the retired group from 1.263 to 1.310 and lowers
+  the mean of the education group from 1.532 to 1.486 (Table 5). The raw and adjusted means differ because the groups differ in age
   and in hours online, and the adjusted means set both to the same values for
   every group. The common age of 47.4 lies outside the observed ages of the
   retired group (59 to 90) and of the education group (15 to 41), so the
@@ -148,11 +143,12 @@
 
 // 8 INTERPRETATION: the preferred model in the units of the variables, and against Report 1
 #let interpretation = [
-  Model 3 shows an association close to zero. At the same age and activity,
-  one additional hour online per day corresponds to 0.0037 points more
-  loneliness on the scale from 1 to 4 (p = 0.529). Five additional hours
-  correspond to less than 0.02 points. The answer is the same as in Report 1.
-  The answer now rests on more information, because the regression uses the hours in full and holds age and activity constant.
+  Model 3 shows an association close to zero, since at the same age and
+  activity one additional hour online per day corresponds to 0.0037 points
+  more loneliness on the scale from 1 to 4 (p = 0.529). Five additional hours
+  correspond to less than 0.02 points. Report 1 gave the same answer on less
+  information, because the regression uses the hours in full and holds age
+  and activity constant.
 ]
 
 // 9 LIMITATIONS: specific to this analysis
